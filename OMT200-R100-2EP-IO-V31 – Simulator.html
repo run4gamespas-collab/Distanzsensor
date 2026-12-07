@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>OMT200-R100-2EP-IO-V31 – Simulator</title>
+<meta name="claude:search" content="Interaktiver Simulator für den Pepperl+Fuchs Distanzsensor OMT200-R100-2EP-IO-V31 (60–200 mm, IO-Link, Multi Pixel Technology). Das Objekt wird im Triangulationsschema verschoben; der Lichtfleck wandert über die Pixelzeile. Messwert, Schaltausgänge, Referenzobjekt-Optionen und Datenblattwerte. Handyfreundlich.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f3f4f7;--card:#fff;--tx:#1b1f24;--mut:#5f6b7a;--bd:#d6dae0;--ac:#0b6bcb;--ok:#14803f;--warn:#a86400;--bad:#c0392b;--beam:#ff2a2a66;--zone:#1a8f4c14;--blind:#c0392b12;--sens:#7d8794;--q1:#0b6bcb;--q2:#c26a00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121519;--card:#1c2026;--tx:#e8ebef;--mut:#9aa3b0;--bd:#323841;--ac:#5aa6ff;--ok:#43c47a;--warn:#e8a93a;--bad:#ef6b5b;--beam:#ff4d4d77;--zone:#43c47a1a;--blind:#ef6b5b1a;--sens:#7d8794;--q1:#5aa6ff;--q2:#f0a040}}
+:root[data-theme="dark"]{--bg:#121519;--card:#1c2026;--tx:#e8ebef;--mut:#9aa3b0;--bd:#323841;--ac:#5aa6ff;--ok:#43c47a;--warn:#e8a93a;--bad:#ef6b5b;--beam:#ff4d4d77;--zone:#43c47a1a;--blind:#ef6b5b1a;--sens:#7d8794;--q1:#5aa6ff;--q2:#f0a040}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 90px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:20;background:var(--card)}
+main{max-width:760px;margin:0 auto;padding:0 12px 24px}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:15;background:var(--card);border-bottom:1px solid var(--bd);margin:0 -12px 12px;padding:8px 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.big{font-size:2.1rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.big small{font-size:.95rem;font-weight:500;color:var(--mut)}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:600;font-size:.82rem;border:1px solid currentColor}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}.off{color:var(--mut)}
+.qs{margin-left:auto;display:flex;gap:10px;font-size:.9rem;font-weight:600}
+.qs span{display:flex;align-items:center;gap:5px}
+.led{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--bd);border:1px solid var(--mut)}
+.led.on{background:#f5c400;border-color:#c9a000;box-shadow:0 0 8px #f5c400}
+h1{font-size:1.1rem;margin:4px 0 2px}
+.sub{color:var(--mut);font-size:.85rem;margin-bottom:10px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:12px}
+svg{width:100%;height:auto;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.row>*{flex:1 1 0;min-width:0}
+button{min-height:46px;font:inherit;font-weight:600;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);cursor:pointer;padding:0 6px}
+button:active{background:var(--bd)}
+button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+input[type=range]{width:100%;height:36px;accent-color:var(--ac);margin:6px 0 0}
+label{display:block;font-size:.8rem;color:var(--mut);margin:10px 0 3px}
+input[type=number],select{width:100%;min-height:46px;padding:8px 10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit;font-size:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+details{background:var(--card);border:1px solid var(--bd);border-radius:14px;margin-bottom:12px}
+summary{padding:14px;font-weight:600;cursor:pointer;min-height:48px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::after{content:"▾";color:var(--mut)}details[open] summary::after{content:"▴"}
+summary::-webkit-details-marker{display:none}
+.in{padding:0 14px 14px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+td{padding:7px 0;border-bottom:1px solid var(--bd);vertical-align:top}td:last-child{text-align:right;font-variant-numeric:tabular-nums;padding-left:10px}
+th{text-align:left;padding:12px 0 4px;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+.note{font-size:.78rem;color:var(--mut);margin-top:8px}
+.warnbox{border-radius:10px;padding:10px 12px;font-size:.88rem;margin-top:10px;border:1px solid var(--bd)}
+.warnbox ul{margin:4px 0 0;padding-left:18px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.chips button{flex:1 1 40%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8rem;color:var(--mut);margin-top:6px}
+.legend i{display:inline-block;width:11px;height:11px;margin-right:5px;vertical-align:-1px}
+#obj{cursor:grab}#obj:focus{outline:none}#obj:focus-visible .hit{stroke:var(--ac);stroke-width:2}
+@media (min-width:600px){.big{font-size:2.5rem}}
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+  <div><div class="big"><span id="vMm">–</span> <small>mm</small></div><span id="vState" class="pill">–</span><div class="note" id="vDev" style="margin:4px 0 0">&nbsp;</div></div>
+  <div class="qs"><span><i class="led" id="led1"></i>Q1</span><span><i class="led" id="led2"></i>Q2</span></div>
+</header>
+
+<h1>OMT200-R100-2EP-IO-V31</h1>
+<div class="sub">Pepperl+Fuchs Distanzsensor · 60 … 200 mm · Triangulation mit Multi Pixel Technology</div>
+
+<div class="card">
+<svg id="scene" viewBox="0 0 640 290" role="img" aria-label="Triangulationsschema: Sensor, Objekt und Lichtfleck auf der Pixelzeile">
+  <g id="G"></g>
+  <g id="obj" tabindex="0" role="slider" aria-label="Objektabstand in mm" aria-valuemin="0" aria-valuemax="260">
+    <g id="objRot"><rect id="objR" x="-8" width="16" rx="2" stroke="var(--tx)" stroke-opacity=".7" stroke-width="2"/></g>
+    <rect class="hit" x="-24" y="0" width="48" height="290" fill="transparent"/>
+    <text id="objT" y="16" font-size="17" text-anchor="middle" fill="var(--tx)" font-weight="700"></text>
+  </g>
+</svg>
+<div class="legend">
+  <span><i style="background:#ff2a2a;border-radius:50%"></i>Sender (LED)</span>
+  <span><i style="border:2px solid var(--tx);border-radius:50%"></i>Empfängerlinse</span>
+  <span><i style="background:#ff9a1f"></i>Pixelzeile (MPT)</span>
+  <span>Basis b = Abstand Sender–Linse</span>
+  <span>▼ Ist-Position · <b style="color:#ff9a1f">▲</b> Messwert (Achse)</span>
+</div>
+<div class="note" id="triInfo" style="font-weight:600;color:var(--tx)"></div>
+<input type="range" id="slider" min="0" max="260" step="0.1" value="120" aria-label="Abstand in mm">
+<div class="note">Objekt ziehen oder Regler nutzen. Laut Hersteller beruht die optische Distanzmessung der MPT-Sensoren auf dem Triangulationsprinzip: Je nach Objektabstand trifft das reflektierte Licht auf eine andere Position der Pixelzeile (nah = großer Winkel, fern = kleiner Winkel). Aus der Lichtfleckposition errechnet ein Mikroprozessor den Abstand. Schema nicht maßstäblich; Basis, Brennweite und Pixelzahl sind frei gewählt.</div>
+</div>
+
+<details open>
+<summary>Position einstellen</summary>
+<div class="in">
+<div class="row" style="margin-top:0">
+  <button data-step="-10">−10</button><button data-step="-1">−1</button><button data-step="1">+1</button><button data-step="10">+10</button>
+</div>
+<div class="row">
+  <button data-set="60">60</button><button data-set="100">100</button><button data-set="150">150</button><button data-set="200">200</button>
+</div>
+<label for="dIn">Abstand direkt eingeben (mm)</label>
+<input type="number" id="dIn" inputmode="decimal" min="0" max="260" step="0.1" value="120">
+</div>
+</details>
+
+<details open>
+<summary>Abweichung vom wahren Wert</summary>
+<div class="in">
+<svg id="dev" viewBox="0 0 640 260" style="touch-action:auto" role="img" aria-label="Abweichung des Messwerts über den Messbereich"><g id="D"></g></svg>
+<div class="legend">
+  <span><i style="background:#ff9a1f;border-radius:50%"></i>aktueller Messwert</span>
+  <span><i style="background:var(--ac)"></i>Verlauf inkl. Temperatur und Neigung</span>
+  <span><i style="background:var(--mut)"></i>Linearität bei 20 °C, ohne Neigung</span>
+  <span><i style="background:var(--ok);opacity:.4"></i>Grenze ±1 %</span>
+</div>
+<div class="note">Modell: Messwert = Ist-Abstand + Linearitätsanteil + Temperaturanteil + Neigungsanteil + Rauschen, auf 0,1 mm Auflösung gerundet. Grenzen aus dem Datenblatt: Linearitätsfehler ±1 %, Reproduzierbarkeit ≤ 1 %, Temperaturdrift 0,05 %/K. Der tatsächliche Verlauf ist nicht veröffentlicht; die Kurve ist ein Beispiel innerhalb der Grenzen. Der Neigungsanteil ist eine Modellannahme (0,4 mm je Grad bei 200 mm, linear mit dem Abstand); das Datenblatt nennt dazu keinen Wert. Annahmen: 1 % bezieht sich auf 200 mm (= 2 mm), Rauschen ±1 mm gleichverteilt, Drift positiv bei Wärme, Bezug 20 °C. Die Schaltausgänge werten den Messwert aus, nicht den Ist-Abstand.</div>
+</div>
+</details>
+
+<details open>
+<summary>Messwerte</summary>
+<div class="in">
+  <table>
+    <tr><td>Ist-Abstand (wahrer Wert)</td><td id="rIst">–</td></tr>
+    <tr><td>Messwert (Sensor)</td><td id="rMes">–</td></tr>
+    <tr><td><b>Abweichung</b></td><td id="rDev"><b>–</b></td></tr>
+    <tr><td>Abstand zur Untergrenze (60 mm)</td><td id="rNear">–</td></tr>
+    <tr><td>Abstand zur Obergrenze (200 mm)</td><td id="rFar">–</td></tr>
+    <tr><td>Position im Messbereich</td><td id="rPct">–</td></tr>
+    <tr><td>Lichtfleck (ca., linear skaliert)</td><td id="rSpot">–</td></tr>
+    <tr><td>Anteil Linearität (Grenze ±2,0 mm)</td><td id="rLin">–</td></tr>
+    <tr><td>Anteil Temperaturdrift (0,05 %/K)</td><td id="rDrift">–</td></tr>
+    <tr><td>Anteil Neigung (Modellannahme)</td><td id="rTilt">–</td></tr>
+    <tr><td>Anteil Rauschen (Reproduzierbarkeit)</td><td id="rNoise">–</td></tr>
+    <tr><td>Q1 / Q2 Pegel</td><td id="rLvl">–</td></tr>
+  </table>
+  <div class="row"><button id="nzBtn" class="on">Messrauschen: an</button><button id="nzNew">Neu messen</button></div>
+  <div id="warn" class="warnbox"></div>
+</div>
+</details>
+
+<details open>
+<summary>Referenzobjekt ändern</summary>
+<div class="in">
+  <div class="note" style="margin-top:0">Referenz laut Datenblatt: Standardweiß, 100 × 100 mm.</div>
+  <label for="osz">Objektgröße (Kantenlänge): <b id="oszV">100 mm</b></label>
+  <input type="range" id="osz" min="5" max="150" step="1" value="100">
+  <label for="otilt">Neigung des Objekts (Modellannahme, wirkt auf den Messwert): <b id="otiltV">0°</b></label>
+  <input type="range" id="otilt" min="-10" max="10" step="0.5" value="0">
+  <label>Oberfläche</label>
+  <div class="chips" id="surf">
+    <button data-s="white" class="on">Standardweiß</button><button data-s="grey">Grau</button><button data-s="black">Schwarz</button><button data-s="gloss">Glänzend</button>
+  </div>
+  <label for="temp">Umgebungstemperatur: <b id="tempV">20 °C</b></label>
+  <input type="range" id="temp" min="0" max="70" step="1" value="20">
+  <button id="resetObj" style="width:100%;margin-top:12px">Auf Referenzobjekt zurücksetzen</button>
+  <div class="note">Pepperl+Fuchs nennt für MPT-Sensoren allgemein Unempfindlichkeit gegenüber reflektierenden oder dunklen Oberflächen, gibt für diesen Typ aber keine Zahlenwerte zur Abweichung an. Die Oberflächenauswahl ändert daher nur die Darstellung und löst einen Hinweis aus. Die Neigung wirkt in der Simulation auf den Messwert (angenommen: 0,4 mm je Grad bei 200 mm, linear mit dem Abstand). Das ist eine Modellannahme: Das Datenblatt nennt keinen Einfluss der Neigung. Die Angabe „Winkelabweichung max. ±1,5°“ wird dort nicht erklärt und wird hier nicht als Neigungsgrenze verwendet.</div>
+</div>
+</details>
+
+<details>
+<summary>Schaltausgänge Q1 / Q2</summary>
+<div class="in">
+  <div class="note" style="margin-top:0">Wie am Gerät (Teach-In-Taste, Drehschalter, Schaltpunkte A und B) oder per IO-Link. 2-Punkt (Hysterese): Einschalten bei ≤ kleinerem Wert, Ausschalten bei &gt; größerem Wert. Ausgewertet wird der Messwert inkl. Abweichung.</div>
+  <div id="outCfg"></div>
+  <label for="lvl">Pegel bei „aktiv“</label>
+  <select id="lvl"><option value="pnp">PNP: High (≈ UB − 1,5 V)</option><option value="npn">NPN: Low (≈ 0 V)</option></select>
+</div>
+</details>
+
+<details>
+<summary>Alle Datenblatt-Werte</summary>
+<div class="in">
+<table>
+  <tr><th colspan="2">Allgemeine Daten</th></tr>
+  <tr><td>Messbereich</td><td>60 … 200 mm</td></tr>
+  <tr><td>Referenzobjekt</td><td>Standardweiß, 100 × 100 mm</td></tr>
+  <tr><td>Lichtsender</td><td>LED</td></tr>
+  <tr><td>Lichtart</td><td>rot, Wechsellicht</td></tr>
+  <tr><td>LED-Risikogruppe</td><td>freie Gruppe</td></tr>
+  <tr><td>Winkelabweichung</td><td>max. ±1,5° (im Datenblatt nicht erläutert)</td></tr>
+  <tr><td>Lichtfleckdurchmesser</td><td>ca. 12 mm bei 200 mm</td></tr>
+  <tr><td>Öffnungswinkel</td><td>4°</td></tr>
+  <tr><td>Fremdlichtgrenze</td><td>30 000 lx (EN 60947-5-2)</td></tr>
+  <tr><td>Auflösung</td><td>0,1 mm</td></tr>
+  <tr><th colspan="2">Messgenauigkeit</th></tr>
+  <tr><td>Temperaturdrift</td><td>0,05 %/K</td></tr>
+  <tr><td>Aufwärmzeit</td><td>5 min</td></tr>
+  <tr><td>Reproduzierbarkeit</td><td>≤ 1 %</td></tr>
+  <tr><td>Linearitätsfehler</td><td>±1 %</td></tr>
+  <tr><th colspan="2">Elektrische Daten</th></tr>
+  <tr><td>Betriebsspannung UB</td><td>10 … 30 V DC</td></tr>
+  <tr><td>Welligkeit</td><td>max. 10 %</td></tr>
+  <tr><td>Leerlaufstrom I0</td><td>&lt; 25 mA bei 24 V</td></tr>
+  <tr><td>Schutzklasse</td><td>III</td></tr>
+  <tr><th colspan="2">Schnittstelle</th></tr>
+  <tr><td>Typ</td><td>IO-Link (über C/Q = Pin 4)</td></tr>
+  <tr><td>IO-Link-Version</td><td>1.1</td></tr>
+  <tr><td>Geräteprofil</td><td>Smart Sensor</td></tr>
+  <tr><td>Geräte-ID</td><td>0x110905 (1116421)</td></tr>
+  <tr><td>Übertragungsrate</td><td>COM2 (38,4 kBit/s)</td></tr>
+  <tr><td>Min. Zykluszeit</td><td>3 ms</td></tr>
+  <tr><td>Prozessdatenbreite</td><td>Eingang 3 Byte, Ausgang 2 Bit</td></tr>
+  <tr><td>SIO-Mode</td><td>ja</td></tr>
+  <tr><td>Kompatibler Masterport</td><td>Typ A</td></tr>
+  <tr><th colspan="2">Ausgang</th></tr>
+  <tr><td>Signalausgang</td><td>2 × Gegentakt, kurzschlussfest, verpolgeschützt, überspannungsfest</td></tr>
+  <tr><td>Schaltspannung</td><td>max. 30 V DC</td></tr>
+  <tr><td>Schaltstrom</td><td>max. 100 mA, ohmsche Last</td></tr>
+  <tr><td>Gebrauchskategorie</td><td>DC-12 und DC-13</td></tr>
+  <tr><td>Spannungsfall Ud</td><td>≤ 1,5 V DC</td></tr>
+  <tr><td>Ansprechzeit</td><td>2 ms</td></tr>
+  <tr><td>Auslieferungszustand</td><td>C/Q Pin 4 und Q2 Pin 2: NPN Schließer, PNP Öffner; C/Q zusätzlich IO-Link</td></tr>
+  <tr><th colspan="2">Anzeigen / Bedienung</th></tr>
+  <tr><td>LED grün</td><td>an = Power-On · 4 Hz = Kurzschluss · 1 Hz mit kurzer Pause = IO-Link-Modus</td></tr>
+  <tr><td>LED gelb</td><td>an = Schaltausgang aktiv</td></tr>
+  <tr><td>Bedienelemente</td><td>Teach-In-Taste, 5-stufiger Drehschalter</td></tr>
+  <tr><th colspan="2">Funktionale Sicherheit</th></tr>
+  <tr><td>MTTFd</td><td>600 a</td></tr>
+  <tr><td>Gebrauchsdauer TM</td><td>20 a</td></tr>
+  <tr><td>Diagnosedeckungsgrad DC</td><td>0 %</td></tr>
+  <tr><th colspan="2">Konformität / Zulassungen</th></tr>
+  <tr><td>Kommunikationsschnittstelle</td><td>IEC 61131-9</td></tr>
+  <tr><td>Produktnorm</td><td>EN 60947-5-2</td></tr>
+  <tr><td>UL</td><td>E87056, cULus Listed, Class 2, Type Rating 1</td></tr>
+  <tr><th colspan="2">Umgebung / Mechanik</th></tr>
+  <tr><td>Umgebungstemperatur</td><td>10 … 60 °C</td></tr>
+  <tr><td>Lagertemperatur</td><td>−40 … 70 °C</td></tr>
+  <tr><td>Schutzart</td><td>IP67 / IP69 / IP69K</td></tr>
+  <tr><td>Anschluss</td><td>Gerätestecker M8 × 1, 4-polig</td></tr>
+  <tr><td>Material</td><td>Gehäuse PC, Lichtaustritt PMMA</td></tr>
+  <tr><td>Masse</td><td>ca. 10 g</td></tr>
+  <tr><td>Maße (H × B × T)</td><td>44,5 × 11 × 21,5 mm</td></tr>
+  <tr><td>Pin 1 / 2 / 3 / 4</td><td>L+ (BN) / Q2 (WH) / L− (BU) / C/Q (BK)</td></tr>
+</table>
+<div class="note">Quelle: Pepperl+Fuchs, Produktseite und Datenblatt zum OMT200-R100-2EP-IO-V31 (Bestellnr. 267075-100183). Bei Linearität und Drift ist die Bezugsgröße nicht angegeben; die Simulation nimmt 200 mm Messbereichsendwert und 20 °C als Bezug an.</div>
+</div>
+</details>
+</main>
+
+<script>
+(function(){
+var NEAR=60,FAR=200,MAX=260,C=299.792458;
+var X0=200,SC=1.65,LX=200,SY=100,LY=170,AX=130,Y0=172,H=3,N=24;
+var $=function(i){return document.getElementById(i)};
+var NS='http://www.w3.org/2000/svg';
+var d=120,surf='white',hy=[false,false],nz=0,noiseOn=true,dm=120,dev=0,linV=0,tdV=0,tltV=0;
+function newNz(){nz=(Math.random()*2-1)*1}
+var SURF={white:['#f4f5f7','Standardweiß (Referenz)'],grey:['#9aa0a8','Grau'],black:['#1c1c1c','Schwarz'],gloss:['#cfe3f5','Glänzend']};
+var defs=[{m:'window',a:80,b:120},{m:'window',a:140,b:180}];
+function tx(mm){return X0+SC*mm}
+function f1(v){return v.toFixed(1).replace('.',',')}
+function sg(v){return (v<0?'−':'+')+f1(Math.abs(v))}
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e}
+function A(i,k,v){$(i).setAttribute(k,v)}
+function yArr(mm){return LY+(LY-SY)*(LX-AX)/Math.max(tx(mm)-8-LX,1)}
+var cfg=$('outCfg');
+[1,2].forEach(function(n){var o=defs[n-1];
+ cfg.insertAdjacentHTML('beforeend','<div style="border-top:1px solid var(--bd);margin-top:12px;padding-top:4px"><b style="color:var(--q'+n+')">Q'+n+'</b>'+
+ '<label for="m'+n+'">Betriebsart</label><select id="m'+n+'"><option value="single">1-Punkt (≤ A)</option><option value="window">Fenster (zwischen A und B)</option><option value="hyst">2-Punkt (Hysterese)</option><option value="off">inaktiv</option></select>'+
+ '<div class="two"><div><label for="a'+n+'">Schaltpunkt A (mm)</label><input type="number" id="a'+n+'" inputmode="decimal" step="1" value="'+o.a+'"></div>'+
+ '<div><label for="b'+n+'">Schaltpunkt B (mm)</label><input type="number" id="b'+n+'" inputmode="decimal" step="1" value="'+o.b+'"></div></div>'+
+ '<label for="i'+n+'">Logik</label><select id="i'+n+'"><option value="0">Schließer (aktiv = Bedingung erfüllt)</option><option value="1">Öffner (invertiert)</option></select></div>');
+ $('m'+n).value=o.m});
+function calc(n,inR){
+ var m=$('m'+n).value,a=+$('a'+n).value,b=+$('b'+n).value,lo=Math.min(a,b),hi=Math.max(a,b),act=false;
+ if(m==='single')act=inR&&dm<=a;
+ else if(m==='window')act=inR&&dm>=lo&&dm<=hi;
+ else if(m==='hyst'){if(inR&&dm<=lo)hy[n-1]=true;else if(!inR||dm>hi)hy[n-1]=false;act=hy[n-1]}
+ else return {act:false,off:true};
+ if($('i'+n).value==='1')act=!act;
+ return {act:act,off:false};
+}
+function lin(x){return 2*Math.sin((x-60)/140*Math.PI*3+0.5)}
+function tlt(x,th){return 0.4*th*x/200}
+function tdr(T){return 0.0005*FAR*(T-20)}
+function drawDev(inR){
+ var g=$('D');g.innerHTML='';
+ var E=function(n,a,t){var e=el(n,a,g);if(t!==undefined)e.textContent=t;return e};
+ var px=function(v){return 50+(v-60)*570/140},py=function(mm){return 118-mm*10};
+ E('rect',{x:50,y:py(2),width:570,height:40,fill:'var(--zone)'});
+ [-10,-8,-6,-4,-2,0,2,4,6,8,10].forEach(function(v){
+  E('line',{x1:50,x2:620,y1:py(v),y2:py(v),stroke:v===0?'var(--mut)':'var(--bd)','stroke-width':v===0?1.5:1,'stroke-dasharray':Math.abs(v)===2?'5 4':'none'});
+  E('text',{x:44,y:py(v)+5,'font-size':13,fill:'var(--mut)','text-anchor':'end'},(v<0?'−':v>0?'+':'')+Math.abs(v))});
+ for(var x=60;x<=200;x+=20)E('text',{x:px(x),y:238,'font-size':13,fill:'var(--mut)','text-anchor':'middle'},x);
+ E('text',{x:335,y:255,'font-size':13,fill:'var(--mut)','text-anchor':'middle'},'wahrer Abstand (mm)');
+ E('text',{x:8,y:10,'font-size':13,fill:'var(--mut)'},'Δ (mm)');
+ E('text',{x:616,y:py(2)-6,'font-size':13,fill:'var(--ok)','text-anchor':'end'},'Grenze ±1 % ≙ ±2 mm');
+ var a=[],b=[],th=+$('otilt').value,cl=function(v){return Math.max(8,Math.min(228,v))};
+ for(var xx=60;xx<=200;xx+=2){a.push(px(xx)+','+cl(py(lin(xx))));b.push(px(xx)+','+cl(py(lin(xx)+tdV+tlt(xx,th))))}
+ E('polyline',{points:a.join(' '),fill:'none',stroke:'var(--mut)','stroke-width':1.5,'stroke-dasharray':'4 3'});
+ E('polyline',{points:b.join(' '),fill:'none',stroke:'var(--ac)','stroke-width':2.5});
+ if(inR){var cx=px(d),cy=Math.max(12,Math.min(224,py(dev)));
+  E('line',{x1:cx,x2:cx,y1:py(linV+tdV+tltV),y2:cy,stroke:'#ff9a1f','stroke-width':2});
+  E('circle',{cx:cx,cy:cy,r:7,fill:'#ff9a1f',stroke:'var(--tx)','stroke-width':1.5});
+  E('text',{x:cx,y:cy-12,'font-size':14,'font-weight':700,fill:'var(--tx)','text-anchor':cx>520?'end':'middle'},'Δ '+sg(dev)+' mm')}
+}
+function draw(spot,anyAct){
+ var g=$('G');g.innerHTML='';
+ var E=function(n,a,t){var e=el(n,a,g);if(t!==undefined)e.textContent=t;return e};
+ var ox=tx(d),xs=ox-8,ya=yArr(d),idx=Math.floor((ya-Y0)/H),on=idx>=0&&idx<N,half=Math.max(1.5,spot/2);
+ E('rect',{x:X0,y:30,width:SC*NEAR,height:200,fill:'var(--blind)'});
+ E('rect',{x:tx(NEAR),y:30,width:SC*(FAR-NEAR),height:200,fill:'var(--zone)'});
+ E('text',{x:tx(NEAR)+6,y:48,'font-size':14,fill:'var(--ok)'},'Messbereich');
+ for(var m=0;m<=MAX;m+=20){E('line',{x1:tx(m),x2:tx(m),y1:232,y2:m%100==0?243:238,stroke:'var(--mut)','stroke-width':1.5});
+  if(m%40==0&&m>0)E('text',{x:tx(m),y:259,'font-size':14,fill:'var(--mut)','text-anchor':'middle'},m)}
+ E('text',{x:X0+4,y:259,'font-size':14,fill:'var(--mut)'},'mm');
+ if(d>=NEAR&&d<=FAR){var mx=tx(d),qx=tx(dm);
+  E('polygon',{points:(mx-6)+',220 '+(mx+6)+',220 '+mx+',231',fill:'var(--tx)'});
+  E('polygon',{points:(qx-6)+',253 '+(qx+6)+',253 '+qx+',243',fill:'#ff9a1f'})}
+ [1,2].forEach(function(n){var mo=$('m'+n).value;if(mo==='off')return;
+  var pts=mo==='single'?[['A',+$('a'+n).value]]:[['A',+$('a'+n).value],['B',+$('b'+n).value]];
+  pts.forEach(function(p){if(p[1]<0||p[1]>MAX)return;
+   E('line',{x1:tx(p[1]),x2:tx(p[1]),y1:34,y2:228,stroke:'var(--q'+n+')','stroke-width':2,'stroke-dasharray':'6 5'});
+   E('text',{x:tx(p[1])+4,y:62+n*16,'font-size':14,fill:'var(--q'+n+')','font-weight':700},'Q'+n+p[0])})});
+ // Sensorgehäuse
+ E('rect',{x:20,y:50,width:180,height:215,rx:10,fill:'var(--sens)','fill-opacity':.3,stroke:'var(--sens)','stroke-width':2});
+ E('text',{x:110,y:76,'font-size':15,'font-weight':700,fill:'var(--tx)','text-anchor':'middle'},'OMT200');
+ E('circle',{cx:36,cy:92,r:6,fill:anyAct?'#f5c400':'var(--bd)',stroke:'var(--mut)'});
+ // Pixelzeile
+ for(var i=0;i<N;i++)E('rect',{x:AX-6,y:Y0+i*H,width:12,height:H-0.6,fill:(on&&i===idx)?'#ff9a1f':'var(--bd)'});
+ [[NEAR,'60 mm'],[FAR,'200 mm']].forEach(function(p){var y=yArr(p[0]);E('line',{x1:AX-16,x2:AX-8,y1:y,y2:y,stroke:'var(--ok)','stroke-width':2});E('text',{x:AX-20,y:y+5,'font-size':14,fill:'var(--ok)','text-anchor':'end'},p[1])});
+ // Strahlen
+ E('polygon',{points:LX+','+(SY-2)+' '+LX+','+(SY+2)+' '+xs+','+(SY+half)+' '+xs+','+(SY-half),fill:'var(--beam)'});
+ E('line',{x1:LX,y1:SY,x2:xs,y2:SY,stroke:'#ff2a2a','stroke-width':2});
+ E('line',{x1:xs,y1:SY,x2:LX,y2:LY,stroke:'#ff9a1f','stroke-width':2.5});
+ E('line',{x1:LX,y1:LY,x2:AX,y2:Math.min(ya,Y0+N*H+4),stroke:'#ff9a1f','stroke-width':2,'stroke-dasharray':'5 4'});
+ E('circle',{cx:xs,cy:SY,r:Math.max(3,half),fill:'#ff2a2a'});
+ E('circle',{cx:LX,cy:SY,r:7,fill:'#ff4d4d',stroke:'var(--tx)','stroke-width':1.5});
+ E('ellipse',{cx:LX,cy:LY,rx:6,ry:18,fill:'none',stroke:'var(--tx)','stroke-width':2.5});
+ E('line',{x1:LX+18,x2:LX+18,y1:SY,y2:LY,stroke:'var(--mut)','stroke-width':1.5});
+ E('line',{x1:LX+13,x2:LX+23,y1:SY,y2:SY,stroke:'var(--mut)','stroke-width':1.5});
+ E('line',{x1:LX+13,x2:LX+23,y1:LY,y2:LY,stroke:'var(--mut)','stroke-width':1.5});
+ E('text',{x:LX+26,y:(SY+LY)/2-6,'font-size':14,fill:'var(--mut)'},'b');
+ $('triInfo').textContent=on?('Lichtfleck trifft Pixel '+(idx+1)+' von '+N+' (schematisch)'):'Lichtfleck liegt außerhalb der Pixelzeile';
+ $('triInfo').style.color=on?'var(--tx)':'var(--bad)';
+}
+function render(){
+ d=Math.max(0,Math.min(MAX,Math.round(d*10)/10));
+ var inR=d>=NEAR&&d<=FAR,ox=tx(d);
+ var sz=+$('osz').value,tilt=+$('otilt').value,T=+$('temp').value;
+ A('obj','transform','translate('+ox+',0)');A('obj','aria-valuenow',d);
+ $('objT').textContent=f1(d)+' mm';
+ A('objRot','transform','translate(0,'+SY+') rotate('+tilt+')');
+ A('objR','y',-sz/2);A('objR','height',sz);A('objR','fill',SURF[surf][0]);
+ var spot=12*d/200;
+ linV=lin(d);tdV=tdr(T);tltV=tlt(d,tilt);dm=Math.round((d+linV+tdV+tltV+(noiseOn?nz:0))*10)/10;dev=dm-d;
+ $('slider').value=d;if(document.activeElement!==$('dIn'))$('dIn').value=d;
+ $('oszV').textContent=sz+' mm';$('otiltV').textContent=(tilt<0?'−':'')+f1(Math.abs(tilt))+'°';$('tempV').textContent=T+' °C';
+ var st=$('vState');
+ if(inR){$('vMm').textContent=f1(dm);st.textContent='im Messbereich';st.className='pill ok'}
+ else if(d<NEAR){$('vMm').textContent='–';st.textContent='unter 60 mm';st.className='pill warn'}
+ else{$('vMm').textContent='–';st.textContent='über 200 mm';st.className='pill bad'}
+ $('vDev').textContent=inR?('Ist '+f1(d)+' mm · Δ '+sg(dev)+' mm'):('Ist '+f1(d)+' mm');
+ var r1=calc(1,inR),r2=calc(2,inR);
+ $('led1').className='led'+(r1.act?' on':'');$('led2').className='led'+(r2.act?' on':'');
+ var pnp=$('lvl').value==='pnp';
+ function lv(r){return r.off?'–':(pnp?(r.act?'High':'Low'):(r.act?'Low':'High'))}
+ $('rLvl').textContent=lv(r1)+' / '+lv(r2);
+ $('rNear').textContent=f1(d-NEAR)+' mm';$('rFar').textContent=f1(FAR-d)+' mm';
+ $('rPct').textContent=inR?(((d-NEAR)/(FAR-NEAR))*100).toFixed(0)+' %':'–';
+ $('rSpot').textContent='Ø '+f1(spot)+' mm';
+ $('rIst').textContent=f1(d)+' mm';
+ $('rMes').textContent=inR?f1(dm)+' mm':'–';
+ $('rDev').innerHTML=inR?'<b>'+sg(dev)+' mm ('+sg(dev/d*100)+' %)</b>':'–';
+ $('rLin').textContent=inR?sg(linV)+' mm':'–';
+ $('rTilt').textContent=sg(tltV)+' mm ('+(tilt<0?'−':'')+f1(Math.abs(tilt))+'°)';
+ $('rNoise').textContent=noiseOn?sg(nz)+' mm':'aus';
+ $('rDrift').textContent=sg(tdV)+' mm (ΔT '+(T-20)+' K)';
+ draw(spot,r1.act||r2.act);
+ drawDev(inR);
+ var w=[];
+ if(!inR)w.push(d<NEAR?'Objekt liegt unter dem Messbereich (60 mm): kein gültiger Messwert.':'Objekt liegt über dem Messbereich (200 mm): kein gültiger Messwert.');
+ if(sz<spot)w.push('Objekt ('+sz+' mm) ist kleiner als der Lichtfleck (ca. '+f1(spot)+' mm): Messung nicht verlässlich.');
+ else if(sz<100)w.push('Objekt kleiner als Referenz (100 × 100 mm): Datenblatt-Genauigkeit gilt nur für die Referenz.');
+ 
+ if(tilt!==0)w.push('Neigung '+(tilt<0?'−':'')+f1(Math.abs(tilt))+'°: Der Einfluss auf den Messwert ist eine Modellannahme, das Datenblatt nennt dazu keinen Wert.');
+ if(surf!=='white')w.push('Oberfläche „'+SURF[surf][1]+'“ weicht vom Standardweiß ab: Für diesen Typ gibt es keine Zahlenwerte zur Abweichung.');
+ if(T<10||T>60)w.push('Umgebungstemperatur außerhalb 10 … 60 °C.');
+ var wb=$('warn');
+ if(w.length){wb.style.color='var(--warn)';wb.innerHTML='<b>Hinweise</b><ul>'+w.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ul>'}
+ else{wb.style.color='var(--ok)';wb.innerHTML='✓ Bedingungen entsprechen Referenzobjekt und Datenblatt.'}
+}
+function svgX(ev){var s=$('scene'),p=s.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;return p.matrixTransform(s.getScreenCTM().inverse()).x}
+var drag=false,sc=$('scene');
+sc.addEventListener('pointerdown',function(e){drag=true;sc.setPointerCapture(e.pointerId);d=(svgX(e)-X0)/SC;render()});
+sc.addEventListener('pointermove',function(e){if(drag){d=(svgX(e)-X0)/SC;render()}});
+sc.addEventListener('pointerup',function(){drag=false});sc.addEventListener('pointercancel',function(){drag=false});
+$('slider').addEventListener('input',function(){d=+this.value;render()});
+$('dIn').addEventListener('input',function(){if(this.value!==''){d=+this.value;render()}});
+document.querySelectorAll('[data-step]').forEach(function(b){b.addEventListener('click',function(){d+=+b.dataset.step;render()})});
+document.querySelectorAll('[data-set]').forEach(function(b){b.addEventListener('click',function(){d=+b.dataset.set;render()})});
+document.querySelectorAll('#surf button').forEach(function(b){b.addEventListener('click',function(){surf=b.dataset.s;document.querySelectorAll('#surf button').forEach(function(o){o.className=o===b?'on':''});render()})});
+['osz','otilt','temp','lvl'].forEach(function(i){$(i).addEventListener('input',render)});
+[1,2].forEach(function(n){['m','a','b','i'].forEach(function(p){$(p+n).addEventListener('input',function(){hy[n-1]=false;render()})})});
+$('resetObj').addEventListener('click',function(){$('osz').value=100;$('otilt').value=0;$('temp').value=20;surf='white';document.querySelectorAll('#surf button').forEach(function(o,i){o.className=i===0?'on':''});render()});
+$('obj').addEventListener('keydown',function(e){var s=e.shiftKey?10:1;
+ if(e.key==='ArrowRight'||e.key==='ArrowUp')d+=s;else if(e.key==='ArrowLeft'||e.key==='ArrowDown')d-=s;else return;e.preventDefault();render()});
+$('nzBtn').addEventListener('click',function(){noiseOn=!noiseOn;this.textContent='Messrauschen: '+(noiseOn?'an':'aus');this.className=noiseOn?'on':'';if(noiseOn)newNz();render()});
+$('nzNew').addEventListener('click',function(){newNz();render()});
+setInterval(function(){if(noiseOn&&!document.hidden){newNz();render()}},350);
+newNz();render();
+})();
+</script>
+</body>
+</html>
